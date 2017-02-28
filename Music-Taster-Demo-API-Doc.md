@@ -141,7 +141,7 @@ curl -X POST -H "Content-type: application/json" -d '{"url":"http://music.163.co
 ```json
 {
   "code": 200,
-  "type": "song"
+  "type": "song",
   "result": [
     [
       "xavii",
