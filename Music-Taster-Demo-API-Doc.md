@@ -4,7 +4,7 @@
 ## 相似度计算
 
 ### 获取相似度Top N的歌曲
-- URL： `http://www.jayveehe.com/musictaster/similar/song/<song_name>`
+- URL： `http://api.jayveehe.com/musictaster/similar/song/<song_name>`
 - Method：GET
 - Data：
     - `song_name`: **必填**。歌曲名字，请确保使用UrlEncode（浏览器默认自动encode）
@@ -14,19 +14,19 @@
     1. 默认请求示例：
         
         ```bash
-        curl -X GET http://www.jayveehe.com/musictaster/similar/song/时代在召唤
+        curl -X GET http://api.jayveehe.com/musictaster/similar/song/时代在召唤
         ```  
     2. 带top_n请求示例：
 
         ```bash
-        curl -X GET http://www.jayveehe.com/musictaster/similar/song/浙江温州江南皮革厂倒闭了?top_n=20
+        curl -X GET http://api.jayveehe.com/musictaster/similar/song/浙江温州江南皮革厂倒闭了?top_n=20
         ```
 - Response:
     - `code`: 正确为200；错误400
     - `result`： 包含一个数组，内含dict
 
 ### 获取相似度Top N的歌手
-- URL： `http://www.jayveehe.com/musictaster/similar/artist/<artist_name>`
+- URL： `http://api.jayveehe.com/musictaster/similar/artist/<artist_name>`
 - Method：GET
 - Data：
     - `artist_name`: **必填**。歌手名字，请确保使用UrlEncode（浏览器默认自动encode）
@@ -36,12 +36,12 @@
     1. 默认请求示例：
     
         ```bash
-        curl -X GET http://www.jayveehe.com/musictaster/similar/artist/周杰伦
+        curl -X GET http://api.jayveehe.com/musictaster/similar/artist/周杰伦
         ```
     2. 带top_n请求示例：
     
         ```bash
-        curl -X GET http://www.jayveehe.com/musictaster/similar/artist/coldplay?top_n=20
+        curl -X GET http://api.jayveehe.com/musictaster/similar/artist/coldplay?top_n=20
         ```
 - Response:
     - `code`: 正确为200；错误400
@@ -52,7 +52,7 @@
 该功能仅为娱乐，效果可能不尽人意。最好是单独进行歌曲的加减或单独进行歌手的加减。
 目前分别加入了song2vec和artist2vec。
 
-- URL： `http://www.jayveehe.com/musictaster/similar/<type>`
+- URL： `http://api.jayveehe.com/musictaster/similar/<type>`
 - Method：POST
 - Data：
     1. `type`: **必填**。控制返回结果的类型，**song**或**artist**
@@ -111,7 +111,7 @@
 
 
 ## 获取歌单的聚类信息
-- URL： `http://www.jayveehe.com/musictaster/cluster/playlist/url`
+- URL： `http://api.jayveehe.com/musictaster/cluster/playlist/url`
 - Method：POST
 - Data：
     1. type: **必填**。控制返回结果的类别。song或artist。
@@ -128,7 +128,7 @@
 - Curl Example:
 
 ```bash
-curl -X POST -H "Content-type: application/json" -d '{"url":"http://music.163.com/#/playlist?id=109376827","type":"song"}' http://115.28.76.209:2335/cluster/playlist/url
+curl -X POST -H "Content-type: application/json" -d '{"url":"http://music.163.com/#/playlist?id=109376827","type":"song"}' http://api.jayveehe.com/cluster/playlist/url
 ```
 
 - Response:
